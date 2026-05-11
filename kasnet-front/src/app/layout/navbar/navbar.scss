@@ -1,0 +1,66 @@
+.navbar-kasnet {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  user-select: none;
+
+  .logo-icon {
+    margin-right: 8px;
+  }
+}
+
+.nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  a[mat-button],
+  button[mat-button] {
+    transition: background-color 0.2s ease-in-out;
+    border-radius: 4px;
+  }
+
+  a[mat-button]:hover,
+  button[mat-button]:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.cronometro-sesion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+
+  .cronometro-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}

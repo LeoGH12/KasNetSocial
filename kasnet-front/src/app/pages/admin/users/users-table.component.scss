@@ -1,0 +1,56 @@
+.page-container {
+  padding: 2rem;
+}
+
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.tabla-container {
+  margin: 20px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg-surface) !important;
+}
+
+.tabla-usuarios {
+  width: 100%;
+  background-color: transparent !important;
+
+  tr.mat-mdc-header-row,
+  tr.mat-mdc-row {
+    color: var(--text-main) !important;
+
+    .mat-mdc-header-cell,
+    .mat-mdc-cell {
+      color: inherit !important;
+      border-bottom: 1px solid var(--border-color) !important;
+      background-color: var(--bg-surface) !important;
+    }
+  }
+
+  th.mat-mdc-header-cell {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+.columna-acciones {
+  text-align: center;
+  width: 120px;
+}
+
+.badge-rol {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+
+  &.role_admin { background-color: #d32f2f; }
+  &.role_empleado { background-color: #1976d2; }
+  &.role_voluntario { background-color: #388e3c; }
+}

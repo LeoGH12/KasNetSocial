@@ -1,0 +1,41 @@
+# ==========================================
+# 🛑 IGNORAR ARCHIVOS DEL ENTORNO DE DESARROLLO Y SO
+# ==========================================
+
+# IDEs (IntelliJ, VS Code, Eclipse)
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.sts4-cache
+.springBeans
+.settings/
+.classpath
+.project
+
+# Archivos del Sistema Operativo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# 🛑 IGNORAR ARCHIVOS DEL BACKEND (JAVA / SPRING BOOT)
+# ==========================================
+kasnet-back/target/
+*.class
+*.log
+*.jar
+*.war
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# ==========================================
+# 🛑 IGNORAR ARCHIVOS DEL FRONTEND (NODE / ANGULAR)
+# ==========================================
+kasnet-front/node_modules/
+kasnet-front/dist/
+kasnet-front/.angular/
+kasnet-front/out-tsc/
+npm-debug.log*
+yarn-error.log*

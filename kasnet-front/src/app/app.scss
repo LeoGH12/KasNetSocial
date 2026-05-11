@@ -1,0 +1,48 @@
+.contenedor-principal {
+  /* Ajusta el margen superior si la navbar está presente */
+  margin-top: 64px; /* Altura estándar de mat-toolbar */
+  height: calc(100vh - 64px); /* Ocupa el resto de la altura */
+  overflow-y: auto; /* Permite scroll si el contenido es largo */
+}
+
+/* Cuando la navbar no está presente, el main ocupa toda la altura */
+app-root:not(:has(app-navbar)) .contenedor-principal {
+  margin-top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ==========================================
+   ✨ Transición entre pantallas
+   ========================================== */
+
+/* Fallback CSS para navegadores sin soporte de View Transitions API:
+   cada vez que el router-outlet pinta una nueva pantalla, el contenedor
+   principal hace un fade-in suave. */
+@keyframes kasnet-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.contenedor-principal > * {
+  animation: kasnet-fade-in 220ms ease-out both;
+}
+
+/* Ajuste de la animación nativa "View Transitions" (Chrome / Edge):
+   un crossfade más relajado (ligeramente más largo y curva más suave). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Respeto a la preferencia "reducir movimiento" del SO. */
+@media (prefers-reduced-motion: reduce) {
+  .contenedor-principal > * {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0s;
+  }
+}

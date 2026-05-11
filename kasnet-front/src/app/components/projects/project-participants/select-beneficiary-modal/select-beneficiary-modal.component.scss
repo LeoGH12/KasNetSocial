@@ -1,0 +1,39 @@
+.modal-container {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  padding: 10px;
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text-main);
+
+  .title-icon {
+    color: var(--primary-color);
+  }
+}
+
+.modal-content {
+  min-width: 400px;
+  padding-top: 15px !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.modal-actions {
+  padding: 10px 24px 20px 24px;
+}

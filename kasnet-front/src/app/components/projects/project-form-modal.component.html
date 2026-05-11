@@ -1,0 +1,54 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">{{ isEditing ? 'edit' : 'add' }}</mat-icon>
+    {{ isEditing ? 'Editar Proyecto' : 'Nuevo Proyecto' }}
+  </h2>
+
+  <form [formGroup]="projectForm" (ngSubmit)="save()">
+    <mat-dialog-content class="modal-content">
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Nombre del Proyecto</mat-label>
+          <input matInput formControlName="nombre" required>
+          <mat-error *ngIf="projectForm.get('nombre')?.hasError('required')">El nombre es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-3">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput formControlName="descripcion" rows="3"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de Inicio</mat-label>
+          <input matInput [matDatepicker]="pickerInicio" formControlName="fechaInicio" required>
+          <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+          <mat-datepicker #pickerInicio></mat-datepicker>
+          <mat-error *ngIf="projectForm.get('fechaInicio')?.hasError('required')">La fecha de inicio es obligatoria</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de Fin (Opcional)</mat-label>
+          <input matInput [matDatepicker]="pickerFin" formControlName="fechaFin">
+          <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+          <mat-datepicker #pickerFin></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="estado" required>
+            <mat-option value="ACTIVO">Activo</mat-option>
+            <mat-option value="FINALIZADO">Finalizado</mat-option>
+            <mat-option value="CANCELADO">Cancelado</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid">
+        {{ isEditing ? 'Actualizar' : 'Crear Proyecto' }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

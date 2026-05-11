@@ -1,0 +1,90 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">{{ isEditing ? 'edit' : 'person_add' }}</mat-icon>
+    {{ isEditing ? 'Editar Empleado' : 'Nuevo Empleado' }}
+  </h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="save()">
+    <mat-dialog-content class="modal-content">
+      <div class="form-grid">
+        
+        <mat-form-field appearance="outline" class="span-3">
+          <mat-label>Usuario del sistema</mat-label>
+          <mat-select formControlName="idUsuario" required>
+            <mat-option *ngFor="let u of usuariosDisponibles" [value]="u.idUsuario">
+              {{ u.email }} ({{ u.rol === 'ROLE_EMPLEADO' ? 'Empleado' : 'Voluntario' }})
+            </mat-option>
+          </mat-select>
+          <mat-hint>El tipo de personal se asigna automáticamente según el rol del usuario.</mat-hint>
+          <mat-error *ngIf="employeeForm.get('idUsuario')?.hasError('required')">Debes vincular un usuario</mat-error>
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline">
+          <mat-label>DNI</mat-label>
+          <input matInput formControlName="dni" required>
+          <mat-error *ngIf="employeeForm.get('dni')?.hasError('required')">El DNI es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" required>
+          <mat-error *ngIf="employeeForm.get('nombre')?.hasError('required')">El nombre es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apellidos</mat-label>
+          <input matInput formControlName="apellidos" required>
+          <mat-error *ngIf="employeeForm.get('apellidos')?.hasError('required')">Los apellidos son obligatorios</mat-error>
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Teléfono</mat-label>
+          <input matInput formControlName="telefono">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Email Personal</mat-label>
+          <input matInput formControlName="emailPersonal" type="email">
+          <mat-error *ngIf="employeeForm.get('emailPersonal')?.hasError('email')">Formato de email inválido</mat-error>
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo de Personal</mat-label>
+          <mat-select formControlName="tipoPersonal" required>
+            <mat-option value="CONTRATADO">Contratado</mat-option>
+            <mat-option value="VOLUNTARIO">Voluntario</mat-option>
+          </mat-select>
+          <mat-hint>Derivado del rol del usuario.</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="estado" required>
+            <mat-option value="ACTIVO">Activo</mat-option>
+            <mat-option value="BAJA_MEDICA">Baja Médica</mat-option>
+            <mat-option value="BAJA_DEFINITIVA">Baja Definitiva</mat-option>
+            <mat-option value="VACACIONES">Vacaciones</mat-option>
+            <mat-option value="EXCEDENCIA">Excedencia</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de Contratación</mat-label>
+          <input matInput [matDatepicker]="pickerContratacion" formControlName="fechaContratacion">
+          <mat-datepicker-toggle matSuffix [for]="pickerContratacion"></mat-datepicker-toggle>
+          <mat-datepicker #pickerContratacion></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="employeeForm.invalid">
+        {{ isEditing ? 'Actualizar' : 'Crear Empleado' }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

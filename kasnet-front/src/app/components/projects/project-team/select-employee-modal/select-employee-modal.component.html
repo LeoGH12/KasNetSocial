@@ -1,0 +1,36 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">person_add</mat-icon>
+    Añadir Empleado al Proyecto
+  </h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="assignEmployee()">
+    <mat-dialog-content class="modal-content">
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Seleccionar Empleado</mat-label>
+          <mat-select formControlName="idEmpleado" required>
+            @for (employee of availableEmployees; track employee.idEmpleado) {
+              <mat-option [value]="employee.idEmpleado">
+                {{ employee.nombre }} {{ employee.apellidos }} ({{ employee.dni }})
+              </mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="employeeForm.get('idEmpleado')?.hasError('required')">Seleccione un empleado</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Rol en el Proyecto (Opcional)</mat-label>
+          <input matInput formControlName="rolProyecto">
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="employeeForm.invalid">
+        Añadir
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

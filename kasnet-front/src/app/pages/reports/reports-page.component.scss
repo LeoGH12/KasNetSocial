@@ -1,0 +1,15 @@
+.page-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.reports-grid {
+  display: grid;
+  // Tarjetas a la misma anchura, ajustadas a 3 columnas en pantallas grandes
+  // y a 2 / 1 en menores.
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2.5rem; // espacio extra entre tarjetas para que respiren
+  align-items: stretch; // todas las tarjetas a la misma altura
+  justify-items: stretch;
+}

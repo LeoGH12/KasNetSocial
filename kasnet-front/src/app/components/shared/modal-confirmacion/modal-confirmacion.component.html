@@ -1,0 +1,22 @@
+<div class="modal-contenedor">
+  <h2 mat-dialog-title class="modal-titulo" [ngClass]="{'peligro': esPeligroso}">
+    <mat-icon class="icono-titulo">{{ icono }}</mat-icon>
+    {{ data.titulo }}
+  </h2>
+
+  <mat-dialog-content class="modal-contenido">
+    <p>{{ data.mensaje }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="modal-acciones">
+    @if (mostrarCancelar) {
+      <button mat-button mat-dialog-close class="btn-cancelar">Cancelar</button>
+    }
+
+    <button mat-raised-button
+            [color]="esPeligroso ? 'warn' : 'primary'"
+            [mat-dialog-close]="true">
+      {{ textoConfirmar }}
+    </button>
+  </mat-dialog-actions>
+</div>

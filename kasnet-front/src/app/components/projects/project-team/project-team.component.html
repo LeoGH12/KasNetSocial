@@ -1,0 +1,42 @@
+<div class="team-container">
+  <div class="team-header">
+    <h3>Equipo del Proyecto</h3>
+    @if (canManageTeam) {
+      <button mat-raised-button color="primary" (click)="addTeamMember()">
+        <mat-icon>person_add</mat-icon> Añadir Miembro
+      </button>
+    }
+  </div>
+
+  <div class="table-wrapper mat-elevation-z8">
+    <table mat-table [dataSource]="teamMembers" class="custom-table">
+
+      
+      <ng-container matColumnDef="nombreEmpleado">
+        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+        <td mat-cell *matCellDef="let member"> {{member.nombreEmpleado}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="rolProyecto">
+        <th mat-header-cell *matHeaderCellDef> Rol </th>
+        <td mat-cell *matCellDef="let member"> {{member.rolProyecto || 'Sin especificar'}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef class="actions-column"> Acciones </th>
+        <td mat-cell *matCellDef="let member" class="actions-column">
+          @if (canManageTeam) {
+            <button mat-icon-button color="warn" (click)="removeTeamMember(member.idAsignacion)" title="Eliminar del equipo">
+              <mat-icon>person_remove</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

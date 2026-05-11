@@ -1,0 +1,51 @@
+<div class="page-container">
+  @if (isLoading) {
+    <p>Cargando detalles del proyecto...</p>
+  } @else if (project) {
+    <div class="project-header">
+      <div class="header-left">
+        <button mat-icon-button class="btn-back" routerLink="/projects" title="Volver al listado">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>{{ project.nombre }}</h1>
+      </div>
+      @if (canEditProject) {
+        <button mat-raised-button color="primary" (click)="editProject()">
+          <mat-icon>edit</mat-icon> Editar Proyecto
+        </button>
+      }
+    </div>
+    <p class="page-subtitle">{{ project.descripcion }}</p>
+
+    <mat-card class="project-info-card">
+      <mat-card-content>
+        <div class="info-grid">
+          <div><strong>Inicio:</strong> {{ project.fechaInicio | date: 'dd/MM/yyyy' }}</div>
+          <div><strong>Fin:</strong> {{ project.fechaFin ? (project.fechaFin | date: 'dd/MM/yyyy') : 'N/A' }}</div>
+          <div>
+            <strong>Estado:</strong>
+            <span class="badge-estado" [ngClass]="project.estado.toLowerCase()">
+              {{ project.estado.replace('_', ' ') }}
+            </span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="project-tabs">
+      <mat-tab label="Equipo">
+        <ng-template matTabContent>
+          <app-project-team [projectId]="projectId"></app-project-team>
+        </ng-template>
+      </mat-tab>
+      <mat-tab label="Participantes">
+        <ng-template matTabContent>
+          <app-project-participants [projectId]="projectId" [canManage]="canManageParticipants"></app-project-participants>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+
+  } @else {
+    <p>Proyecto no encontrado.</p>
+  }
+</div>

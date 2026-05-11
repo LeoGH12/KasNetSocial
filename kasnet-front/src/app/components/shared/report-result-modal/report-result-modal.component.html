@@ -1,0 +1,43 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">summarize</mat-icon>
+    {{ data.title }}
+  </h2>
+
+  <mat-dialog-content class="modal-content">
+    <p>El informe se ha generado con éxito. A continuación se muestra un resumen de los datos.</p>
+    <div class="stats-summary">
+      @for (stat of processedStats; track stat.label) {
+        @if (stat.isHeader) {
+          <h4 class="stat-header">{{ stat.label }}</h4>
+        } @else {
+          <div class="stat-item">
+            <span class="stat-label">{{ stat.label }}</span>
+            <span class="stat-value">{{ stat.value }}</span>
+          </div>
+        }
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="modal-actions">
+    <button mat-button (click)="data.printFn()">
+      <mat-icon>print</mat-icon> Imprimir
+    </button>
+    <button mat-raised-button color="primary" [matMenuTriggerFor]="exportMenu">
+      <mat-icon>download</mat-icon> Exportar
+    </button>
+    <mat-menu #exportMenu="matMenu">
+      <button mat-menu-item (click)="data.exportFn('pdf')">
+        <mat-icon>picture_as_pdf</mat-icon> PDF
+      </button>
+      <button mat-menu-item (click)="data.exportFn('excel')">
+        <mat-icon>table_chart</mat-icon> Excel
+      </button>
+      <button mat-menu-item (click)="data.exportFn('word')">
+        <mat-icon>description</mat-icon> Word
+      </button>
+    </mat-menu>
+    <button mat-button mat-dialog-close>Cerrar</button>
+  </mat-dialog-actions>
+</div>

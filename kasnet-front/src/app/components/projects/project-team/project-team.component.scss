@@ -1,0 +1,47 @@
+.team-container {
+  padding: 1.5rem;
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0;
+    color: var(--text-main);
+  }
+}
+
+.table-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.custom-table {
+  width: 100%;
+  background-color: transparent !important;
+
+  tr.mat-mdc-header-row,
+  tr.mat-mdc-row {
+    color: var(--text-main) !important;
+  }
+
+  th.mat-mdc-header-cell,
+  td.mat-mdc-cell {
+    color: inherit !important;
+    background-color: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+  }
+
+  th.mat-mdc-header-cell {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+.actions-column {
+  width: 80px;
+  text-align: center;
+}

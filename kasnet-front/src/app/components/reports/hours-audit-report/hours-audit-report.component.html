@@ -1,0 +1,39 @@
+<mat-card class="report-card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>schedule</mat-icon>
+    <mat-card-title>Auditoría de Horas</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="filterForm" class="report-filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Mes</mat-label>
+        <mat-select formControlName="month">
+          @for (month of months; track month.value) {
+            <mat-option [value]="month.value">{{ month.viewValue }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Año</mat-label>
+        <mat-select formControlName="year">
+          @for (year of years; track year) {
+            <mat-option [value]="year">{{ year }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </form>
+
+    @if (isLoading) {
+      <p class="status-text">Generando informe...</p>
+    } @else {
+      <p class="placeholder-text">Seleccione un periodo y genere el informe.</p>
+    }
+  </mat-card-content>
+
+  <mat-card-actions class="report-actions">
+    <button mat-flat-button color="primary" (click)="generateReport()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon> Generar
+    </button>
+  </mat-card-actions>
+</mat-card>

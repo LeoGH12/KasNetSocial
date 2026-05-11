@@ -1,0 +1,50 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">{{ modoEdicion ? 'edit' : 'person_add' }}</mat-icon>
+    {{ modoEdicion ? 'Editar Usuario' : 'Nuevo Usuario' }}
+  </h2>
+
+  <form [formGroup]="formularioUsuario" (ngSubmit)="guardar()">
+    <mat-dialog-content class="modal-content form-grid">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="ejemplo@ciudadjoven.org">
+        @if (formularioUsuario.get('email')?.hasError('required')) {
+          <mat-error>El email es obligatorio</mat-error>
+        }
+        @if (formularioUsuario.get('email')?.hasError('email')) {
+          <mat-error>Formato de email inválido</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ modoEdicion ? 'Nueva Contraseña (Opcional)' : 'Contraseña' }}</mat-label>
+        <input matInput type="password" formControlName="password">
+        @if (formularioUsuario.get('password')?.hasError('required')) {
+          <mat-error>La contraseña es obligatoria para usuarios nuevos</mat-error>
+        }
+        @if (formularioUsuario.get('password')?.hasError('minlength')) {
+          <mat-error>Mínimo 6 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Rol del Usuario</mat-label>
+        <mat-select formControlName="rol">
+          <mat-option value="ROLE_VOLUNTARIO">Voluntario</mat-option>
+          <mat-option value="ROLE_EMPLEADO">Empleado (Coordinador)</mat-option>
+          <mat-option value="ROLE_ADMIN">Administrador</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="formularioUsuario.invalid">
+        {{ modoEdicion ? 'Actualizar' : 'Crear Usuario' }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

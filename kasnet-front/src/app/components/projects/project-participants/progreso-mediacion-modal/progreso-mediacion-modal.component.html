@@ -1,0 +1,37 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">timeline</mat-icon>
+    Progreso de Mediación
+  </h2>
+
+  <mat-dialog-content class="modal-content">
+    <p class="beneficiario-nombre">{{ data.nombreBeneficiario }}</p>
+    <form [formGroup]="progresoForm">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Notas de Progreso</mat-label>
+        <textarea
+          matInput
+          formControlName="progresoMediacion"
+          rows="6"
+          placeholder="Describe el progreso del beneficiario en el proceso de mediación...">
+        </textarea>
+      </mat-form-field>
+    </form>
+
+    @if (!data.canEdit) {
+      <p class="readonly-notice">
+        <mat-icon class="notice-icon">info</mat-icon>
+        Solo lectura. Necesitas permisos de Empleado o Administrador para editar.
+      </p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="modal-actions">
+    <button mat-button mat-dialog-close type="button">Cerrar</button>
+    @if (data.canEdit) {
+      <button mat-raised-button color="primary" type="button" (click)="onSave()" [disabled]="isSaving">
+        {{ isSaving ? 'Guardando...' : 'Guardar' }}
+      </button>
+    }
+  </mat-dialog-actions>
+</div>

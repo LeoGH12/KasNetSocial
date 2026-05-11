@@ -1,0 +1,34 @@
+.modal-contenedor {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  padding: 10px;
+}
+
+.modal-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--text-main);
+
+  &.peligro .icono-titulo {
+    color: #d32f2f; // Rojo alerta
+  }
+
+  &:not(.peligro) .icono-titulo {
+    color: var(--primary-color); // Tu rojo Madrid
+  }
+}
+
+.modal-contenido {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  min-width: 350px;
+}
+
+.btn-cancelar {
+  color: var(--text-main);
+}

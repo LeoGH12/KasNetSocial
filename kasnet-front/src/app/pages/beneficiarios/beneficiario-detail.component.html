@@ -1,0 +1,66 @@
+<div class="page-container">
+  @if (isLoading) {
+    <p>Cargando detalles del beneficiario...</p>
+  } @else if (beneficiario) {
+    <div class="detail-header">
+      <div class="header-left">
+        <button mat-icon-button class="btn-back" routerLink="/beneficiarios" title="Volver al listado">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>{{ beneficiario.nombre }} {{ beneficiario.apellidos }}</h1>
+      </div>
+    </div>
+
+    <mat-card class="detail-info-card">
+      <mat-card-content>
+        <div class="info-grid">
+          <div><strong>DNI:</strong> {{ beneficiario.dni || 'N/A' }}</div>
+          <div><strong>Nacimiento:</strong> {{ beneficiario.fechaNacimiento | date: 'dd/MM/yyyy' }}</div>
+          <div><strong>Teléfono:</strong> {{ beneficiario.telefono || 'N/A' }}</div>
+          <div><strong>Email:</strong> {{ beneficiario.email || 'N/A' }}</div>
+          <div><strong>Estado:</strong> {{ beneficiario.estado }}</div>
+          <div class="span-2"><strong>Dirección:</strong> {{ beneficiario.direccion || 'N/A' }}</div>
+          <div class="span-2"><strong>Situación Laboral:</strong> {{ beneficiario.situacionLaboral || 'N/A' }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="detail-tabs">
+      <mat-tab label="Tutor Legal">
+        <ng-template matTabContent>
+          @if (tutor) {
+            <div class="tab-content">
+              <h3>{{ tutor.nombre }} {{ tutor.apellidos }}</h3>
+              <p><strong>DNI:</strong> {{ tutor.dni || 'N/A' }}</p>
+              <p><strong>Teléfono:</strong> {{ tutor.telefono }}</p>
+              <p><strong>Email:</strong> {{ tutor.email || 'N/A' }}</p>
+              <a mat-button color="primary" [routerLink]="['/tutores', tutor.idTutor]">Ver Detalles del Tutor</a>
+            </div>
+          } @else {
+            <p class="tab-placeholder">Este beneficiario no tiene un tutor asignado.</p>
+          }
+        </ng-template>
+      </mat-tab>
+      <mat-tab label="Proyectos Inscritos">
+        <ng-template matTabContent>
+          @if (proyectos.length > 0) {
+            <div class="tab-content">
+              <ul>
+                @for (proyecto of proyectos; track proyecto.idProyecto) {
+                  <li>
+                    <a [routerLink]="['/projects', proyecto.idProyecto]">{{ proyecto.nombre }}</a> ({{ proyecto.estado }})
+                  </li>
+                }
+              </ul>
+            </div>
+          } @else {
+            <p class="tab-placeholder">Este beneficiario no está inscrito en ningún proyecto.</p>
+          }
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+
+  } @else {
+    <p>Beneficiario no encontrado.</p>
+  }
+</div>

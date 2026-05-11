@@ -1,0 +1,45 @@
+.welcome-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: var(--bg-app); // Fondo de la aplicación
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 450px; // Un poco más ancho para el logo y el login
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid var(--primary-color); // Marquito rojo
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  text-align: center;
+}
+
+.welcome-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .logo-icon {
+    font-size: 4rem; // Icono grande
+    color: var(--primary-color);
+    margin-bottom: 10px;
+  }
+
+  mat-card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  mat-card-subtitle {
+    color: var(--text-muted);
+  }
+}

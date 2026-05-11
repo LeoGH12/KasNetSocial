@@ -1,0 +1,35 @@
+<mat-card class="report-card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>person_off</mat-icon>
+    <mat-card-title>Registro de Bajas</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="dateForm" class="report-filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Inicio</mat-label>
+        <input matInput [matDatepicker]="pickerStart" formControlName="start">
+        <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+        <mat-datepicker #pickerStart></mat-datepicker>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Fin</mat-label>
+        <input matInput [matDatepicker]="pickerEnd" formControlName="end">
+        <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+        <mat-datepicker #pickerEnd></mat-datepicker>
+      </mat-form-field>
+    </form>
+
+    @if (isLoading) {
+      <p class="status-text">Generando informe...</p>
+    } @else {
+      <p class="placeholder-text">Seleccione un rango de fechas y genere el informe.</p>
+    }
+  </mat-card-content>
+
+  <mat-card-actions class="report-actions">
+    <button mat-flat-button color="primary" (click)="generateReport()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon> Generar
+    </button>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,48 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">{{ isEditing ? 'edit' : 'person_add' }}</mat-icon>
+    {{ isEditing ? 'Editar Tutor' : 'Nuevo Tutor' }}
+  </h2>
+
+  <form [formGroup]="tutorForm" (ngSubmit)="save()">
+    <mat-dialog-content class="modal-content">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>DNI</mat-label>
+          <input matInput formControlName="dni">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" required>
+          <mat-error *ngIf="tutorForm.get('nombre')?.hasError('required')">El nombre es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apellidos</mat-label>
+          <input matInput formControlName="apellidos" required>
+          <mat-error *ngIf="tutorForm.get('apellidos')?.hasError('required')">Los apellidos son obligatorios</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Teléfono</mat-label>
+          <input matInput formControlName="telefono" required>
+          <mat-error *ngIf="tutorForm.get('telefono')?.hasError('required')">El teléfono es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email">
+          <mat-error *ngIf="tutorForm.get('email')?.hasError('email')">Formato de email inválido</mat-error>
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="tutorForm.invalid">
+        {{ isEditing ? 'Actualizar' : 'Crear Tutor' }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

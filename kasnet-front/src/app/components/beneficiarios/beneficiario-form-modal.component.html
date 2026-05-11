@@ -1,0 +1,95 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">{{ isEditing ? 'edit' : 'person_add' }}</mat-icon>
+    {{ isEditing ? 'Editar Beneficiario' : 'Nuevo Beneficiario' }}
+  </h2>
+
+  <form [formGroup]="beneficiarioForm" (ngSubmit)="save()">
+    <mat-dialog-content class="modal-content">
+      <div class="form-grid">
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" required>
+          <mat-error *ngIf="beneficiarioForm.get('nombre')?.hasError('required')">El nombre es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apellidos</mat-label>
+          <input matInput formControlName="apellidos" required>
+          <mat-error *ngIf="beneficiarioForm.get('apellidos')?.hasError('required')">Los apellidos son obligatorios</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>DNI</mat-label>
+          <input matInput formControlName="dni">
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de Nacimiento</mat-label>
+          <input matInput [matDatepicker]="pickerNacimiento" formControlName="fechaNacimiento" required>
+          <mat-datepicker-toggle matSuffix [for]="pickerNacimiento"></mat-datepicker-toggle>
+          <mat-datepicker #pickerNacimiento></mat-datepicker>
+          <mat-error *ngIf="beneficiarioForm.get('fechaNacimiento')?.hasError('required')">La fecha es obligatoria</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Teléfono</mat-label>
+          <input matInput formControlName="telefono">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email">
+          <mat-error *ngIf="beneficiarioForm.get('email')?.hasError('email')">Formato de email inválido</mat-error>
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline" class="span-3">
+          <mat-label>Dirección</mat-label>
+          <input matInput formControlName="direccion">
+        </mat-form-field>
+
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Tutor Legal (Opcional)</mat-label>
+          <mat-select formControlName="idTutor">
+            <mat-option [value]="null">Sin Tutor</mat-option>
+            @for (tutor of tutores; track tutor.idTutor) {
+              <mat-option [value]="tutor.idTutor">
+                {{ tutor.nombre }} {{ tutor.apellidos }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Situación Laboral</mat-label>
+          <mat-select formControlName="situacionLaboral">
+            <mat-option value="DESEMPLEADO">Desempleado</mat-option>
+            <mat-option value="ESTUDIANTE">Estudiante</mat-option>
+            <mat-option value="EMPLEADO">Empleado</mat-option>
+            <mat-option value="JUBILADO">Jubilado</mat-option>
+            <mat-option value="OTRO">Otro</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="estado" required>
+            <mat-option value="ACTIVO">Activo</mat-option>
+            <mat-option value="BAJA">Baja</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="beneficiarioForm.invalid">
+        {{ isEditing ? 'Actualizar' : 'Crear Beneficiario' }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

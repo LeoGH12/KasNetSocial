@@ -1,0 +1,65 @@
+<div class="page-container">
+  <h1>Proyectos</h1>
+
+  <div class="action-bar">
+    @if (canCreateEditDelete) {
+      <button mat-raised-button color="primary" (click)="openProjectFormModal()">
+        <mat-icon>add</mat-icon> Crear Proyecto
+      </button>
+    }
+  </div>
+
+  <div class="table-wrapper mat-elevation-z8">
+    <table mat-table [dataSource]="projects" class="custom-table">
+
+      
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+        <td mat-cell *matCellDef="let project"> {{project.nombre}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="fechaInicio">
+        <th mat-header-cell *matHeaderCellDef> Inicio </th>
+        <td mat-cell *matCellDef="let project"> {{project.fechaInicio | date: 'dd/MM/yyyy'}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="fechaFin">
+        <th mat-header-cell *matHeaderCellDef> Fin </th>
+        <td mat-cell *matCellDef="let project"> {{ project.fechaFin ? (project.fechaFin | date: 'dd/MM/yyyy') : 'N/A' }} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef> Estado </th>
+        <td mat-cell *matCellDef="let project">
+          <span class="badge-estado" [ngClass]="project.estado.toLowerCase()">
+            {{project.estado.replace('_', ' ')}}
+          </span>
+        </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef class="actions-column"> Acciones </th>
+        <td mat-cell *matCellDef="let project" class="actions-column">
+          <button mat-icon-button color="accent" [routerLink]="['/projects', project.idProyecto]" title="Ver detalles">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          @if (canCreateEditDelete) {
+            <button mat-icon-button color="primary" (click)="openProjectFormModal(project)" title="Editar proyecto">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteProject(project.idProyecto)" title="Eliminar proyecto">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

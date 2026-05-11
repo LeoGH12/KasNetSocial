@@ -1,0 +1,116 @@
+.page-container {
+  padding: 2rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.header-text {
+  h1 {
+    margin: 0;
+  }
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+.fichaje-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cronometro {
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 1.5px;
+}
+
+.btn-fichar {
+  min-width: 220px;
+  height: 64px;
+  padding: 0 28px !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover:not([disabled]) {
+    transform: translateY(-1px);
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+    color: #fff !important;
+  }
+}
+
+.btn-fichar--entrada {
+  background-color: #2e7d32 !important;
+
+  &:hover:not([disabled]) {
+    background-color: #256a28 !important;
+  }
+}
+
+.btn-fichar--salida {
+  background-color: #c62828 !important;
+
+  &:hover:not([disabled]) {
+    background-color: #a91f1f !important;
+  }
+}
+
+.table-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.custom-table {
+  width: 100%;
+  background-color: transparent !important;
+
+  tr.mat-mdc-header-row,
+  tr.mat-mdc-row {
+    color: var(--text-main) !important;
+  }
+
+  th.mat-mdc-header-cell,
+  td.mat-mdc-cell {
+    color: inherit !important;
+    background-color: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+  }
+
+  th.mat-mdc-header-cell {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+.actions-column {
+  width: 120px;
+}

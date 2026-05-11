@@ -1,0 +1,28 @@
+<div>
+  <div *ngIf="mensajeError" class="error-box">
+    {{ mensajeError }}
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Correo electrónico</mat-label>
+      <input matInput formControlName="email" type="email" placeholder="ejemplo@kasnet.com">
+      <mat-icon matSuffix>email</mat-icon>
+      <mat-error *ngIf="loginForm.get('email')?.hasError('required')">El email es obligatorio</mat-error>
+      <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Formato de email inválido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="password" [type]="ocultarPassword ? 'password' : 'text'">
+      <button mat-icon-button matSuffix (click)="ocultarPassword = !ocultarPassword" type="button" aria-label="Mostrar contraseña">
+        <mat-icon>{{ ocultarPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-error *ngIf="loginForm.get('password')?.hasError('required')">La contraseña es obligatoria</mat-error>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" class="full-width btn-login" type="submit" [disabled]="loginForm.invalid || cargando">
+      {{ cargando ? 'Conectando...' : 'Entrar' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,45 @@
+<div class="modal-container">
+  <h2 mat-dialog-title class="modal-title">
+    <mat-icon class="title-icon">person_add</mat-icon>
+    Inscribir Beneficiario en Proyecto
+  </h2>
+
+  <form [formGroup]="beneficiaryForm" (ngSubmit)="assignBeneficiary()">
+    <mat-dialog-content class="modal-content">
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Seleccionar Beneficiario</mat-label>
+          <mat-select formControlName="idBeneficiario" required>
+            @for (beneficiary of availableBeneficiaries; track beneficiary.idBeneficiario) {
+              <mat-option [value]="beneficiary.idBeneficiario">
+                {{ beneficiary.nombre }} {{ beneficiary.apellidos }} ({{ beneficiary.dni || 'Sin DNI' }})
+              </mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="beneficiaryForm.get('idBeneficiario')?.hasError('required')">Seleccione un beneficiario</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Estado de Inscripción</mat-label>
+          <mat-select formControlName="estadoInscripcion" required>
+            <mat-option value="EN_CURSO">En Curso</mat-option>
+            <mat-option value="FINALIZADO">Finalizado</mat-option>
+            <mat-option value="ABANDONO">Abandono</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Progreso / Mediación (Opcional)</mat-label>
+          <textarea matInput formControlName="progresoMediacion" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="modal-actions">
+      <button mat-button mat-dialog-close type="button">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="beneficiaryForm.invalid">
+        Inscribir
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

@@ -1,0 +1,31 @@
+<mat-card class="report-card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>trending_up</mat-icon>
+    <mat-card-title>Impacto de Proyectos</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="filterForm" class="report-filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Seleccionar Proyecto</mat-label>
+        <mat-select formControlName="projectId">
+          @for (project of projects; track project.idProyecto) {
+            <mat-option [value]="project.idProyecto">{{ project.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </form>
+
+    @if (isLoading) {
+      <p class="status-text">Generando informe...</p>
+    } @else {
+      <p class="placeholder-text">Seleccione un proyecto y genere el informe.</p>
+    }
+  </mat-card-content>
+
+  <mat-card-actions class="report-actions">
+    <button mat-flat-button color="primary" (click)="generateReport()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon> Generar
+    </button>
+  </mat-card-actions>
+</mat-card>

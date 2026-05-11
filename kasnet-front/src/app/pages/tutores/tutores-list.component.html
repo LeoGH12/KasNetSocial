@@ -1,0 +1,61 @@
+<div class="page-container">
+  <h1>Tutores</h1>
+
+  <div class="action-bar">
+    @if (canManage) {
+      <button mat-raised-button color="primary" (click)="openTutorFormModal()">
+        <mat-icon>person_add</mat-icon> Añadir Tutor
+      </button>
+    }
+  </div>
+
+  <div class="table-wrapper mat-elevation-z8">
+    <table mat-table [dataSource]="tutores" class="custom-table">
+
+      
+      <ng-container matColumnDef="dni">
+        <th mat-header-cell *matHeaderCellDef> DNI </th>
+        <td mat-cell *matCellDef="let tutor"> {{tutor.dni || 'N/A'}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="nombreCompleto">
+        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+        <td mat-cell *matCellDef="let tutor"> {{tutor.nombreCompleto}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="telefono">
+        <th mat-header-cell *matHeaderCellDef> Teléfono </th>
+        <td mat-cell *matCellDef="let tutor"> {{tutor.telefono}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef> Email </th>
+        <td mat-cell *matCellDef="let tutor"> {{tutor.email || 'N/A'}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef class="actions-column"> Acciones </th>
+        <td mat-cell *matCellDef="let tutor" class="actions-column">
+          <button mat-icon-button color="accent" [routerLink]="['/tutores', tutor.idTutor]" title="Ver detalles">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          @if (canManage) {
+            <button mat-icon-button color="primary" (click)="openTutorFormModal(tutor)" title="Editar tutor">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteTutor(tutor.idTutor)" title="Eliminar tutor">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

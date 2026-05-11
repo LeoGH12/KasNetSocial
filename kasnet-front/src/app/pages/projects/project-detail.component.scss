@@ -1,0 +1,79 @@
+.page-container {
+  padding: 2rem;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+    color: var(--text-main);
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-back {
+  color: var(--text-main);
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+}
+
+.project-info-card {
+  margin-bottom: 2rem;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0;
+
+  div {
+    strong {
+      color: var(--text-muted);
+    }
+  }
+}
+
+.badge-estado {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+.badge-estado.activo { background-color: #4caf50; } // Verde
+.badge-estado.finalizado { background-color: #607d8b; } // Gris azulado
+.badge-estado.cancelado { background-color: #f44336; } // Rojo
+
+.project-tabs {
+  margin-top: 2rem;
+  background-color: var(--bg-surface);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.tab-placeholder {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}

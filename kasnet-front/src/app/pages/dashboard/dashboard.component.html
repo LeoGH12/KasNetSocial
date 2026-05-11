@@ -1,0 +1,12 @@
+<div class="home-wrapper">
+  <h1 class="home-title">KasNetSocial</h1>
+
+  <div class="home-grid">
+    @for (modulo of modulosVisibles(); track modulo.ruta) {
+      <mat-card class="modulo-card" (click)="abrirModulo(modulo)">
+        <mat-icon class="modulo-icon">{{ modulo.icono }}</mat-icon>
+        <h2 class="modulo-titulo">{{ modulo.titulo }}</h2>
+      </mat-card>
+    }
+  </div>
+</div>

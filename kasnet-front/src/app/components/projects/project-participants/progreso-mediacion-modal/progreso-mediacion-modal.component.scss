@@ -1,0 +1,54 @@
+// Hereda el patrón exacto de select-beneficiary-modal.component.scss
+.modal-container {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  padding: 10px;
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text-main);
+
+  .title-icon {
+    color: var(--primary-color);
+  }
+}
+
+.modal-content {
+  min-width: 420px;
+  padding-top: 15px !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+
+.beneficiario-nombre {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 16px 0;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.readonly-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: -8px;
+
+  .notice-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.modal-actions {
+  padding: 10px 24px 20px 24px;
+}

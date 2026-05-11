@@ -1,0 +1,62 @@
+<div class="page-container">
+  <h1>Empleados</h1>
+
+  <div class="action-bar">
+    <button mat-raised-button color="primary" (click)="openEmployeeFormModal()">
+      <mat-icon>person_add</mat-icon> Añadir Empleado
+    </button>
+  </div>
+
+  <div class="table-wrapper mat-elevation-z8">
+    <table mat-table [dataSource]="employees" class="custom-table">
+
+      
+      <ng-container matColumnDef="dni">
+        <th mat-header-cell *matHeaderCellDef> DNI </th>
+        <td mat-cell *matCellDef="let employee"> {{employee.dni}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="nombreCompleto">
+        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+        <td mat-cell *matCellDef="let employee"> {{employee.nombreCompleto}} </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="rolUsuario">
+        <th mat-header-cell *matHeaderCellDef> Rol </th>
+        <td mat-cell *matCellDef="let employee">
+          <span class="badge-tipo" [ngClass]="employee.rolUsuario.replace('ROLE_', '').toLowerCase()">
+            {{employee.rolUsuarioLabel}}
+          </span>
+        </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef> Estado </th>
+        <td mat-cell *matCellDef="let employee">
+          <span class="badge-estado" [ngClass]="employee.estado.toLowerCase()">
+            {{employee.estado.replace('_', ' ')}}
+          </span>
+        </td>
+      </ng-container>
+
+      
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef class="actions-column"> Acciones </th>
+        <td mat-cell *matCellDef="let employee" class="actions-column">
+          <button mat-icon-button color="primary" (click)="openEmployeeFormModal(employee)" title="Editar empleado">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteEmployee(employee.idEmpleado)" title="Eliminar empleado">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

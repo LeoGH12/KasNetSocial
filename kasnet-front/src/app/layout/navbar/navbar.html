@@ -1,0 +1,91 @@
+<mat-toolbar color="primary" class="navbar-kasnet">
+  
+  <span class="logo" (click)="goHome()">
+    <mat-icon class="logo-icon">volunteer_activism</mat-icon>
+    KasNetSocial
+  </span>
+
+  <span class="spacer"></span>
+
+  
+  <nav class="nav-links">
+    @if (hasRole('ROLE_ADMIN')) {
+      <button mat-button [matMenuTriggerFor]="adminMenu">
+        Administración
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+    }
+
+    @if (puedeVerGestionSocial()) {
+      <button mat-button [matMenuTriggerFor]="gestionMenu">
+        Gestión Social
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+    }
+
+    <a mat-button routerLink="/fichajes">Fichajes</a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  
+  @if (cronometroVisible) {
+    <span class="cronometro-sesion" title="Sesión en curso">
+      <mat-icon class="cronometro-icon">timer</mat-icon>
+      {{ cronometro }}
+    </span>
+  }
+
+  
+  <button mat-icon-button (click)="toggleTheme()" aria-label="Cambiar tema" title="Modo Oscuro">
+    <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Menú de usuario">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  
+  <mat-menu #adminMenu="matMenu">
+    <a mat-menu-item routerLink="/admin/users">
+      <mat-icon>manage_accounts</mat-icon>
+      <span>Usuarios</span>
+    </a>
+    <a mat-menu-item routerLink="/employees">
+      <mat-icon>badge</mat-icon>
+      <span>Empleados</span>
+    </a>
+  </mat-menu>
+
+  
+  <mat-menu #gestionMenu="matMenu">
+    
+    <a mat-menu-item routerLink="/projects">
+      <mat-icon>folder_special</mat-icon>
+      <span>Proyectos</span>
+    </a>
+    <a mat-menu-item routerLink="/beneficiarios">
+      <mat-icon>groups</mat-icon>
+      <span>Beneficiarios</span>
+    </a>
+    <a mat-menu-item routerLink="/tutores">
+      <mat-icon>escalator_warning</mat-icon>
+      <span>Tutores</span>
+    </a>
+    
+    @if (hasRole('ROLE_ADMIN') || hasRole('ROLE_EMPLEADO')) {
+      <a mat-menu-item routerLink="/reports">
+        <mat-icon>insights</mat-icon>
+        <span>Reportes</span>
+      </a>
+    }
+  </mat-menu>
+
+  
+  <mat-menu #userMenu="matMenu">
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Cerrar Sesión</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
